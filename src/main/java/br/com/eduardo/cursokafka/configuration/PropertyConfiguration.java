@@ -2,8 +2,6 @@ package br.com.eduardo.cursokafka.configuration;
 
 import java.util.Properties;
 
-import br.com.eduardo.cursokafka.deserializers.PaymentDeserializer;
-
 /**
  * 
  * @author eduardooliveira
@@ -18,8 +16,8 @@ public class PropertyConfiguration {
         Properties props = new Properties();
         props.put("bootstrap.servers", BROKER_ADDRESS); // endereço do broker
         props.put("group.id", groupId);
-        props.put("key.deserializer", deserializer);
-        props.put("value.deserializer", PaymentDeserializer.class.getName());
+        props.put("key.deserializer", "org.apache.kafka.common.serialization.StringDeserializer");
+        props.put("value.deserializer", deserializer);
         props.put("auto.offset.reset", "earliest");
         //Define o que o consumidor deve fazer se não houver um offset salvo para o grupo ou se o offset atual não existir mais.
         //"earliest" → começa do início do tópico.

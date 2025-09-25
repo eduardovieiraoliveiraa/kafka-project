@@ -20,7 +20,7 @@ public class KafkaConsumerExample {
         try (KafkaConsumer<String, String> consumer = new KafkaConsumer<>(props)) {
             consumer.subscribe(Collections.singletonList(TOPIC_NAME));
 
-            System.out.println("Consumer iniciado...");
+            System.out.println("Consumer started...");
 
             while (true) {
                 ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(1000));
